@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aestum</title>
+<meta name="description" content="Aestum — releases, echoes, mixes, shows and info.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/logo.webp" as="image" type="image/webp">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>
+/* The intro plays once per session, and never on a reload or a direct link to a place on the page. (?intro replays it.) */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), s = sessionStorage;
+    if (q.has("intro") || (!location.hash && !q.has("demo") && !s.getItem("aestum-intro"))) document.documentElement.classList.add("intro-on");
+    s.setItem("aestum-intro", "1");
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<!-- intro: the logo alone, once; the overview is ready underneath -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-mark"><div class="intro-glow"><img src="assets/logo.webp" alt=""><i></i></div></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0C12.3 9 15 11.7 24 12 15 12.3 12.3 15 12 24 11.7 15 9 12.3 0 12 9 11.7 11.7 9 12 0Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Aestum — back to start"><img src="assets/logo.webp" alt="Aestum"></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#discography" data-sec="releases">Releases</a>
+    <a href="#shows" data-sec="shows">Shows</a>
+    <a href="#info" data-sec="info">Info</a>
+    <a href="https://aestum.bandcamp.com" target="_blank" rel="noopener">Shop</a>
+  </nav>
+</header>
+
+<!-- The page scrolls down; the strip of sections travels right to left. -->
+<main class="stage" id="stage">
+  <div class="strip" id="strip">
+
+    <section class="panel disc" id="discography" data-sec="releases">
+      <h1 class="label">Discography</h1>
+      <ol class="rel-list" id="relList"></ol>
+    </section>
+
+    <!-- an opened release sits here, right of the list, and pushes the rest of the feed along -->
+    <section class="panel rel-detail" id="release" data-sec="releases" aria-live="polite" hidden></section>
+
+    <section class="panel echoes" id="echoes" data-sec="releases">
+      <h2 class="label">Echoes</h2>
+      <div class="echo-list" id="echoList"></div>
+    </section>
+
+    <section class="panel mixes" id="mixes" data-sec="releases">
+      <h2 class="label">Mixes &amp; Radio</h2>
+      <ol class="mixlist" id="mixList"></ol>
+    </section>
+
+    <section class="panel shows" id="shows" data-sec="shows">
+      <div class="shows-col">
+        <h2 class="label">Future</h2>
+        <ol class="rel-list show-list" id="showsFuture"></ol>
+      </div>
+      <div class="shows-col">
+        <h2 class="label">Past</h2>
+        <ol class="rel-list show-list" id="showsPast"></ol>
+      </div>
+    </section>
+
+    <section class="panel info" id="info" data-sec="info">
+      <div class="bio">
+        <h2 class="label">About</h2>
+        <div class="bio-cols">
+          <p>Aestum is a duo working where power ambient, drone and the afterglow of trance meet. Two friends who first stepped onto European dancefloors at the turn of the millennium, they slow the rapture of peak-time anthems into vast, luminous soundscapes: monolithic electronics, heavenly choirs and slow-motion euphoria.</p>
+          <p>Their self-titled debut (Rimagalactic, 2021) drew on panorthosia, the universal reform described in old scholarly books on sacrosanct harmony and the search for lux, eternal light. It arrived on purple vinyl with vocals by Bobbie 0rkid and a visual world by New York artist Emma Pryde.</p>
+          <p>Stellae (2025), released by Tokyo’s Mizuha, turned the gaze skyward: ten pieces of starlight ambient partly forged on stage, two of them written with UK producer pools. It was followed by Adagion, a twenty-five-minute stasis made with S.O.P_G, and by the soundtrack to the book Hypernormal (2026).</p>
+        </div>
+      </div>
+      <div class="facts-col">
+        <h2 class="label">End credits</h2>
+        <dl class="meta facts">
+          <div><dt>E-mail</dt><dd><a href="mailto:aestumnet@gmail.com">aestumnet@gmail.com</a></dd></div>
+          <div><dt>Links</dt><dd class="links" id="factLinks"></dd></div>
+          <div><dt>Based</dt><dd>Vatican</dd></div>
+          <div><dt>Logo</dt><dd>Bod [包家巷]</dd></div>
+        </dl>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="bar" id="bar">
+  <div class="tl" id="tl" aria-hidden="true"><i id="tlFill"><svg><use href="#star"/></svg></i></div>
+  <div class="player" id="player">
+    <button class="pl-btn" id="plBtn" aria-label="Play"><svg><use href="#play" id="plIcon"/></svg></button>
+    <div class="pl-meta"><span class="pl-title" id="plTitle"></span><span class="pl-from" id="plFrom"></span></div>
+    <div class="pl-line" id="plLine"><i id="plFill"></i></div>
+    <span class="pl-time" id="plTime"></span>
+  </div>
+  <nav class="social" id="social" aria-label="Elsewhere"></nav>
+</footer>
+
+<!-- videos and images from Echoes open here, across the whole screen -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="close" id="lbClose" type="button">Close<span aria-hidden="true"></span></button>
+  <div class="lb-frame" id="lbFrame"></div>
+</div>
+
+<div id="scHost" class="sc-host" aria-hidden="true"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
