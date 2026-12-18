@@ -62,9 +62,8 @@
 
   const today = new Date().toISOString().slice(0, 10);
   // shows: venue. place in the serif / date + set in the mono; each column newest first
-  const setName = (n) => (/^dj$/i.test(n) ? "DJ set" : n);
   const showRow = (d, i) => { const [y, m, day] = d.date.split("-"); return `
-    <li style="--i:${i}"><b>${esc([d.venue.replace(/\.$/, "") + ".", [d.city, d.country].filter(Boolean).join(", ")].filter(Boolean).join(" "))}</b><span>${pair(`${day}.${m}.${y}`, d.note && esc(setName(d.note)))}</span></li>`; };
+    <li style="--i:${i}"><b>${esc([d.venue.replace(/\.$/, "") + ".", [d.city, d.country].filter(Boolean).join(", ")].filter(Boolean).join(" "))}</b><span>${pair(`${day}.${m}.${y}`, d.note && esc(d.note))}</span></li>`; };
   const past = SHOWS.filter((d) => d.date < today).sort((a, b) => (a.date < b.date ? 1 : -1));
   const future = SHOWS.filter((d) => d.date >= today).sort((a, b) => (a.date < b.date ? 1 : -1));
   $("#showsFuture").innerHTML = future.map(showRow).join("") ||

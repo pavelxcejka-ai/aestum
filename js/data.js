@@ -292,5 +292,5 @@ const ECHOES = [
   { type: "AV installation", title: "Aura", image: "assets/echoes/aura.jpg", size: [853, 480], url: "https://www.instagram.com/p/DPkGEwrDHWT/?img_index=1" },
   { type: "Soundtrack", title: "KWT 88.5 by Zachary Talmadge", image: "assets/echoes/kwt-88-5.jpg", size: [360, 450], url: "https://www.instagram.com/p/DSQfEDtAsuD/" },
   { type: "Report", title: "Ryoji Ikeda + Aestum", image: "assets/echoes/ryoji-ikeda-aestum.jpg", size: [849, 480], url: "https://www.fullmoonzine.cz/ryoji-ikeda-aestum-26-11-2024-nova-spirala-praha/" },
-  { type: "Vinyl", title: "Aestum LP", note: "2026", image: "assets/echoes/aestum-lp.webp", size: [799, 480], whole: true, url: "https://aestum.bandcamp.com/album/aestum" },
+  { type: "Vinyl", title: "Aestum LP", image: "assets/echoes/aestum-lp.webp", size: [799, 480], whole: true, url: "https://aestum.bandcamp.com/album/aestum" },
 ];

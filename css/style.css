@@ -16,7 +16,7 @@
 
   --pad: clamp(20px, 3.4vw, 48px);
   --sec-gap: clamp(72px, 8.5vw, 150px);  /* air between sections on the strip */
-  --gap: 18px;                           /* the space between two pieces of information on one line, same in both typefaces */
+  --gap: 20px;                           /* the space between two pieces of information on one line, same in both typefaces */
   --lead: clamp(20px, 6.5vh, 76px);      /* from the header down to the section labels */
   --top-h: 76px;
   --bar-h: 58px;
@@ -88,7 +88,8 @@ body::after, .intro::after { background: var(--glow); }
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--pad);
 }
 .brand { justify-self: start; }
-.brand img { height: 62px; width: auto; margin-left: -8px; }
+/* the logo sits so that its own horizontal line runs at the height of the menu underline */
+.brand img { height: 43.4px; width: auto; margin-left: -5.6px; position: relative; top: 2.65px; }
 .nav { display: flex; gap: clamp(22px, 3vw, 44px); }
 .nav a { padding: 8px 0; border-bottom: 1px solid transparent; transition: border-color .3s; }
 .nav a:hover, .nav a.on { border-color: var(--fg); }
@@ -156,6 +157,9 @@ body::after, .intro::after { background: var(--glow); }
 .cover img { width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .8); }
 
 .meta > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; padding: clamp(1px, .33vh, 3px) 0; }
+/* end credits: the name column is as wide as its longest name, then the same fixed space as everywhere */
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--gap); row-gap: calc(2 * clamp(1px, .33vh, 3px)); padding: clamp(1px, .33vh, 3px) 0; }
+.facts > div { display: contents; }
 .facts .links { display: grid; gap: 2px; justify-items: start; }
 .tracks { margin-top: clamp(12px, 2.4vh, 22px); border-bottom: 1px solid var(--line); }
 .tracks li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; padding: clamp(2px, 3vh - 19px, 10px) 0 clamp(1px, 3vh - 20px, 9px); border-top: 1px solid var(--line); cursor: pointer; }
@@ -234,7 +238,7 @@ body::after, .intro::after { background: var(--glow); }
   :root { --top-h: 60px; --bar-h: 56px; --a: 22px; }
   .top, .bar { background: var(--bg); }
   .top { grid-template-columns: auto 1fr; }
-  .brand img { height: 44px; margin-left: -6px; }
+  .brand img { height: 30.8px; margin-left: -4.2px; top: 5.85px; }
   .nav { justify-self: end; gap: 12px; font-size: 9.5px; }
   .tl, .social, .pl-from { display: none; }
 
