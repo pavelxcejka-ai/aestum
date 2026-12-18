@@ -60,33 +60,26 @@ body::after, .intro::after { background: var(--glow); }
 .cap i, .show-list span i, .pl-from::before { content: ""; display: inline-block; width: 14px; height: 1px; background: currentColor; vertical-align: .32em; margin: 0 .8em; }
 .rel-list:not(.show-list) span i { display: inline-block; width: .62em; height: 1px; background: currentColor; vertical-align: .29em; margin: 0 .34em; }
 
-/* ───────── intro: the logo alone, once ───────── */
+/* ───────── intro: one flash of the logo, once (drawn by js/intro-fx.js) ───────── */
 .intro { display: none; }
 .intro-on .intro { display: block; position: fixed; inset: 0; z-index: 90; background: var(--bg); }
-.intro-mark { position: absolute; left: 50%; top: 42%; width: min(780px, 80vw); transform: translate(-50%, -50%); opacity: 0; }
-.intro-glow { position: relative; }
+.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.intro::before, .intro::after { z-index: 1; }
+/* the still logo: only where no motion is asked for */
+.intro-mark { display: none; position: absolute; left: 50%; top: 45%; width: min(780px, 80vw); transform: translate(-50%, -50%); }
 .intro-mark img { width: 100%; }
-/* the shine: a band of light travelling across, cut to the shape of the logo */
-.intro-mark i {
-  position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen;
-  -webkit-mask: url("../assets/logo.webp") center / 100% 100% no-repeat; mask: url("../assets/logo.webp") center / 100% 100% no-repeat;
-  background: linear-gradient(105deg, transparent 46%, rgba(255, 255, 255, .85) 50%, transparent 54%) 100% 0 / 300% 100% no-repeat;
-}
-/* 0–0.6 s appear · 0.5–1.4 s shine · hold · 1.65–2.35 s leave */
-.intro.go { animation: intro-veil .7s cubic-bezier(.4, 0, .2, 1) 1.65s forwards; }
-.intro.go .intro-mark { animation: intro-in .6s cubic-bezier(.2, .6, .2, 1) forwards, intro-out .7s cubic-bezier(.4, 0, .2, 1) 1.65s forwards; }
-.intro.go .intro-mark img { animation: intro-focus .6s cubic-bezier(.2, .6, .2, 1) backwards; }
-.intro.go .intro-glow { animation: intro-glow 1s ease-in-out .5s; }
-.intro.go .intro-mark i { animation: intro-shine .8s cubic-bezier(.4, 0, .3, 1) .5s; }
-@keyframes intro-in { to { opacity: 1; } }
-@keyframes intro-focus { from { filter: blur(8px); } to { filter: blur(0); } }
-@keyframes intro-glow {
-  0%, 100% { filter: drop-shadow(0 0 0 rgba(198, 200, 202, 0)); }
-  45% { filter: drop-shadow(0 0 28px rgba(198, 200, 202, .55)); }
-}
-@keyframes intro-shine { from { opacity: 1; background-position: 100% 0; } to { opacity: 1; background-position: 0 0; } }
-@keyframes intro-out { from { opacity: 1; transform: translate(-50%, -50%) scale(1); } to { opacity: 0; transform: translate(-50%, -50%) scale(.97); } }
 @keyframes intro-veil { to { opacity: 0; } }
+
+/* ───────── the page switches on: one quick flicker, words a beat before pictures; after that nothing is staged ───────── */
+@keyframes boot-glitch { 0% { opacity: 0; } 18% { opacity: .85; } 34% { opacity: .15; } 52% { opacity: 1; } 68% { opacity: .55; } 84%, 100% { opacity: 1; } }
+@keyframes boot-jolt { 0% { transform: translateX(-5px); } 34% { transform: translateX(3px); } 52% { transform: translateX(-1px); } 68%, 100% { transform: none; } }
+.boot .top, .boot .bar { animation: boot-glitch .26s step-end both; }
+.boot .stage { animation: boot-jolt .3s step-end .04s both; }
+.boot .panel > *:not(.echo-list), .boot .shows-col > *, .boot .bio > *, .boot .facts-col > * { animation: boot-glitch .3s step-end .04s both; }
+/* pictures come on once, a beat after the words, and stay on */
+@keyframes boot-pic { 0% { opacity: 0; } 45% { opacity: .6; } 100% { opacity: 1; } }
+.boot .echo .thumb { animation: boot-pic .14s step-end .2s both; }
+@media (hover: none) { .boot .echo .cap { animation: boot-glitch .3s step-end .04s both; } }
 
 /* ───────── fixed frame: header + player bar ───────── */
 .top {
@@ -132,7 +125,7 @@ body::after, .intro::after { background: var(--glow); }
 .rel-list span a:hover { border-color: var(--fg); }
 
 /* ───────── the strip ───────── */
-.stage { position: fixed; inset: 0; overflow: hidden; }
+.stage { position: fixed; inset: 0; overflow: hidden; overflow: clip; }
 .strip { position: relative; display: flex; width: max-content; height: 100%; will-change: transform; }
 .panel { flex: none; height: 100%; padding: calc(var(--top-h) + var(--lead)) var(--gap) calc(var(--bar-h) + 28px) var(--pad); transition: transform .6s var(--ease); }
 
@@ -289,7 +282,8 @@ body::after, .intro::after { background: var(--glow); }
 /* no motion asked for: the logo simply stands for a moment, then the overview fades in */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
-  .intro-mark { opacity: 1; }
-  .intro.go .intro-mark, .intro.go .intro-mark img, .intro.go .intro-glow, .intro.go .intro-mark i { animation: none; }
+  .intro canvas { display: none; }
+  .intro-mark { display: block; }
+  .boot * { animation: none !important; }
   .intro.go { animation: intro-veil .3s linear .8s forwards; }
 }

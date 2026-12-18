@@ -28,8 +28,8 @@ const RELEASES = [
     format: "Digital",
     cover: "assets/covers/hypernormal.jpg",
     blurb:
-      "Six pieces composed for the book Hypernormal. A hyperambient drift: glacial underneath, with melodies and textures racing across the surface — music that holds still and accelerates at once.",
-    credits: [],
+      "Six pieces composed for Hypernormal, a book about human sovereignty inside a world that runs on AI. The music breathes the same air as the book: the strange calm of a present that has already swallowed the future.",
+    credits: [["Artwork", "Jiří Macků"]],
     links: {
       soundcloud: SCU + "aestum/sets/hypernormal-ost",
       bandcamp: "https://aestum.bandcamp.com/album/hypernormal-original-soundtrack",
@@ -72,7 +72,7 @@ const RELEASES = [
     format: "Digital, CD",
     cover: "assets/covers/stellae.jpg",
     blurb:
-      "A ten-track passage from hidden corridors to endless starlight ambient. Where the debut dived into tranceformative soundscapes, Stellae looks skyward.",
+      "The 10-track odyssey embarks on a hyper-dimensional passage from hidden corridors to endless starlight ambient, capturing the project’s most profound sonic arcs to date.",
     credits: [["Artwork", "Matyáš Maláč"], ["Mastering", "Victor Muñoz"]],
     links: {
       soundcloud: SCU + "aestum/sets/stellae",
@@ -101,11 +101,11 @@ const RELEASES = [
     year: 2025,
     released: "18 April 2025",
     label: "Self-released",
-    cat: "—",
+    cat: "AMMXX5",
     format: "Digital",
     cover: "assets/covers/adagion-i.jpg",
     blurb:
-      "The slow unfolding of thought, a descent into stillness where time dilates. An endless peak — an ascent that never resolves, only morphs. A 25:25 stasis for Good Friday.",
+      "Adagion /uh-DAH-jee-on/ evokes the slow unfolding of thought, a descent into stillness where time dilates.",
     credits: [["Artwork", "Judita"], ["Mastering", "Haru"]],
     links: {
       soundcloud: SCU + "aestum/aestum-sop_g-adagion-i",
@@ -125,7 +125,7 @@ const RELEASES = [
     cat: "—",
     format: "Digital",
     cover: "assets/covers/drem.jpg",
-    blurb: "A collaboration with innerinnerlife, released by Transatlantic.",
+    blurb: "A collaboration with innerinnerlife on the album ILYSM, released by Transatlantic.",
     credits: [],
     links: { soundcloud: SCU + "transatlanticrecords/drei-feat-aestum" },
     tracks: [{ t: "drēm", d: "6:00", url: SCU + "transatlanticrecords/drei-feat-aestum" }],
@@ -206,7 +206,7 @@ const RELEASES = [
     format: 'Digital, purple 12" vinyl',
     cover: "assets/covers/aestum.jpg",
     blurb:
-      "An in-depth journey into supreme and tranceformative soundscapes — monolithic electronica, decaying fantasies and slow-motion euphoria, inspired by the idea of panorthosia.",
+      "An in-depth journey into supreme and tranceformative soundscapes that blends monolithic electronica, decaying fantasies and slow-motion euphoria.",
     credits: [["Artwork", "Emma Pryde"], ["Mastering", "Kassian Troyer"]],
     links: {
       soundcloud: SCU + "aestum/sets/aestum",
@@ -216,7 +216,7 @@ const RELEASES = [
     tracks: [
       { t: "Panortosia", d: "6:23", url: SCU + "swine-daily-blog/swine-premiere-aestum-panortosia" },
       { t: "Himmel", f: "feat. Bobbie 0rkid", d: "5:26", url: SCU + "aestum/himmel" },
-      { t: "Inter–inert", d: "5:39", url: SCU + "aestum/inter-inert" },
+      { t: "Inter-inert", d: "5:39", url: SCU + "aestum/inter-inert" },
       { t: "Idyla", d: "4:03", url: SCU + "indefinite-pitch/premiere-aestum-idyla-self-released" },
       { t: "Cf. V", f: "feat. Bobbie 0rkid", d: "3:40", url: SCU + "aestum/cf-v" },
       { t: "Sune", d: "3:27", url: SCU + "aestum/sune" },
@@ -232,13 +232,13 @@ const RELEASES = [
     type: "EP",
     year: 2020,
     released: "30 March 2020",
-    label: "Self-released",
-    cat: "—",
+    label: "Rimagalactic",
+    cat: "AMMXX0",
     format: "Digital (2021 remaster)",
     cover: "assets/covers/blasted-heath.jpg",
     blurb:
       "Six anthems dedicated to the artists of the Blasted Heath exhibition, their tonality drawn from Lovecraft’s The Colour Out of Space.",
-    credits: [["Cover", "Nik Timková, Jakub Hošek"], ["Mastering", "Schwa"]],
+    credits: [["Artwork", "Nik Timková, Jakub Hošek"], ["Mastering", "Schwa"]],
     links: {
       soundcloud: SCU + "aestum/siwei-off-beats",
       bandcamp: "https://aestum.bandcamp.com/album/blasted-heath",
@@ -287,10 +287,10 @@ const ECHOES = [
   { type: "Video", title: "Panortosia", yt: "ZMYJvH0nvCI" },
   { type: "Video", title: "Utopae", yt: "WTSAwz5DU7w" },
   { type: "Video", title: "Himmel (feat. Bobbie 0rkid)", yt: "bH1cdj0BnLQ" },
-  { type: "Film", title: "Il faut regarder le feu ou brûler dedans", note: "Soundtrack", image: "assets/echoes/il-faut-regarder-le-feu.jpg", size: [472, 480], url: "https://www.instagram.com/p/CiP3vBosRXW/?img_index=3" },
-  { type: "Playlist", title: "Ora et lege", note: "Spotify playlist", image: "assets/echoes/ora-et-lege.jpg", size: [387, 480], url: "https://www.instagram.com/p/DN5a5HZiPa4/" },
+  { type: "Soundtrack", title: "Il faut regarder le feu ou brûler dedans", image: "assets/echoes/il-faut-regarder-le-feu.jpg", size: [472, 480], url: "https://www.instagram.com/p/CiP3vBosRXW/?img_index=3" },
+  { type: "Playlist", title: "Ora et lege", image: "assets/echoes/ora-et-lege.jpg", size: [387, 480], url: "https://open.spotify.com/playlist/21GnfnhHKNlLZl9XvX6kxo" },
   { type: "AV installation", title: "Aura", image: "assets/echoes/aura.jpg", size: [853, 480], url: "https://www.instagram.com/p/DPkGEwrDHWT/?img_index=1" },
-  { type: "Film", title: "KWT 88.5 by Zachary Talmadge", image: "assets/echoes/kwt-88-5.jpg", size: [360, 450], url: "https://www.instagram.com/p/DSQfEDtAsuD/" },
+  { type: "Soundtrack", title: "KWT 88.5 by Zachary Talmadge", image: "assets/echoes/kwt-88-5.jpg", size: [360, 450], url: "https://www.instagram.com/p/DSQfEDtAsuD/" },
   { type: "Report", title: "Ryoji Ikeda + Aestum", image: "assets/echoes/ryoji-ikeda-aestum.jpg", size: [849, 480], url: "https://www.fullmoonzine.cz/ryoji-ikeda-aestum-26-11-2024-nova-spirala-praha/" },
-  { type: "Vinyl", title: 'Aestum LP 12"', note: "2026", image: "assets/echoes/aestum-lp.webp", size: [799, 480], whole: true, url: "https://aestum.bandcamp.com/album/aestum" },
+  { type: "Vinyl", title: "Aestum LP", note: "2026", image: "assets/echoes/aestum-lp.webp", size: [799, 480], whole: true, url: "https://aestum.bandcamp.com/album/aestum" },
 ];

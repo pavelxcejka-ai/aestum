@@ -22,14 +22,16 @@
     if (q.has("intro") || (!location.hash && !q.has("demo") && !s.getItem("aestum-intro"))) document.documentElement.classList.add("intro-on");
     s.setItem("aestum-intro", "1");
   } catch (e) {}
+  if (!document.documentElement.classList.contains("intro-on")) document.documentElement.classList.add("boot");
 })();
 </script>
 </head>
 <body>
 
-<!-- intro: the logo alone, once; the overview is ready underneath -->
+<!-- intro: one flash of the logo, once; the overview is ready underneath -->
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-mark"><div class="intro-glow"><img src="assets/logo.webp" alt=""><i></i></div></div>
+  <canvas id="introFx"></canvas>
+  <div class="intro-mark"><img src="assets/logo.webp" alt=""></div>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -85,9 +87,8 @@
       <div class="bio">
         <h2 class="label">About</h2>
         <div class="bio-cols">
-          <p>Aestum is a duo working where power ambient, drone and the afterglow of trance meet. Two friends who first stepped onto European dancefloors at the turn of the millennium, they slow the rapture of peak-time anthems into vast, luminous soundscapes: monolithic electronics, heavenly choirs and slow-motion euphoria.</p>
-          <p>Their self-titled debut (Rimagalactic, 2021) drew on panorthosia, the universal reform described in old scholarly books on sacrosanct harmony and the search for lux, eternal light. It arrived on purple vinyl with vocals by Bobbie 0rkid and a visual world by New York artist Emma Pryde.</p>
-          <p>Stellae (2025), released by Tokyo’s Mizuha, turned the gaze skyward: ten pieces of starlight ambient partly forged on stage, two of them written with UK producer pools. It was followed by Adagion, a twenty-five-minute stasis made with S.O.P_G, and by the soundtrack to the book Hypernormal (2026).</p>
+          <p>Aestum is a power ambient project of two, drifting out of the afterglow of post-rave culture. Oscillating between hidden corridors and open skies, between decaying fantasies and visions yet to come, Aestum gathers remnants of timelessness and reshapes them into trancephormative landscapes.</p>
+          <p>Somewhere between memory and premonition, a multiverse of feeling slowly takes shape. Stellar vistas open, and weightless harmonies return to the present. A deeplifting journey, undated and unattributed.</p>
         </div>
       </div>
       <div class="facts-col">
@@ -124,6 +125,7 @@
 <div id="scHost" class="sc-host" aria-hidden="true"></div>
 
 <script src="js/data.js"></script>
+<script src="js/intro-fx.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

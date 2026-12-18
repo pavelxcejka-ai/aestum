@@ -21,11 +21,11 @@
     .sort((a, b) => a[0].localeCompare(b[0])).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
 
   // list: title / year — format / label
-  $("#relList").innerHTML = RELEASES.map((r) => `
-    <li data-id="${r.id}"><a href="#${r.id}">${icon("star")}<b>${esc(r.title)}</b><span>${r.year}<i></i>${esc(r.type)}</span><span>${esc(r.label)}</span></a></li>`).join("");
+  $("#relList").innerHTML = RELEASES.map((r, i) => `
+    <li data-id="${r.id}" style="--i:${i}"><a href="#${r.id}">${icon("star")}<b>${esc(r.title)}</b><span>${r.year}<i></i>${esc(r.type)}</span><span>${esc(r.label)}</span></a></li>`).join("");
 
   $("#mixList").innerHTML = MIXES.map((m, i) => `
-    <li data-m="${i}">
+    <li data-m="${i}" style="--i:${i}">
       <img src="${m.cover}" alt="" loading="lazy">
       <span class="date">${m.date}</span>
       <span class="t">${esc(m.title)}</span>
@@ -35,8 +35,8 @@
     </li>`).join("");
 
   // echoes: pictures only, the caption shows on hover; videos open across the whole screen, links in a new window
-  const echoHtml = (a, i, row) => {
-    const li = i >= row.length / 2 ? `<li class="r">` : `<li>`; // captions in the right half of a row run leftwards
+  const echoHtml = (a, i, row, n) => {
+    const li = i >= row.length / 2 ? `<li class="r" style="--i:${n}">` : `<li style="--i:${n}">`; // captions in the right half of a row run leftwards
     const img = a.image || (a.yt ? `assets/echoes/${a.yt}.jpg` : "");
     const href = a.yt ? `https://www.youtube.com/watch?v=${a.yt}` : a.url || a.image || "";
     const open = a.yt ? ` data-yt="${a.yt}"` : !a.url && a.image ? ` data-img="${a.image}"` : "";
@@ -54,13 +54,13 @@
   // five to a row, three rows; beyond fifteen the rows grow longer instead
   const perRow = Math.max(5, Math.ceil(ECHOES.length / 3));
   const rows = []; for (let i = 0; i < ECHOES.length; i += perRow) rows.push(ECHOES.slice(i, i + perRow));
-  $("#echoList").innerHTML = rows.map((r) => `<ol class="echo-row">${r.map(echoHtml).join("")}</ol>`).join("");
+  $("#echoList").innerHTML = rows.map((r, ri) => `<ol class="echo-row">${r.map((a, i) => echoHtml(a, i, r, ri * perRow + i)).join("")}</ol>`).join("");
 
   const today = new Date().toISOString().slice(0, 10);
   // shows: venue, place in the serif / date — set in the mono; each column newest first
   const setName = (n) => (/^dj$/i.test(n) ? "DJ set" : n);
-  const showRow = (d) => { const [y, m, day] = d.date.split("-"); return `
-    <li><b>${esc([d.venue, d.city, d.country].filter(Boolean).join(", "))}</b><span>${day}.${m}.${y}${d.note ? `<i></i>${esc(setName(d.note))}` : ""}</span></li>`; };
+  const showRow = (d, i) => { const [y, m, day] = d.date.split("-"); return `
+    <li style="--i:${i}"><b>${esc([d.venue, d.city, d.country].filter(Boolean).join(", "))}</b><span>${day}.${m}.${y}${d.note ? `<i></i>${esc(setName(d.note))}` : ""}</span></li>`; };
   const past = SHOWS.filter((d) => d.date < today).sort((a, b) => (a.date < b.date ? 1 : -1));
   const future = SHOWS.filter((d) => d.date >= today).sort((a, b) => (a.date < b.date ? 1 : -1));
   $("#showsFuture").innerHTML = future.map(showRow).join("") ||
@@ -221,6 +221,9 @@
     if (RELEASES.some((r) => r.id === id)) return openDetail(id, smooth);
     if (id) goTo(id, smooth);
   };
+  // a link to a place on the page must never scroll the stage itself: only the strip travels
+  const stage = $("#stage");
+  stage.addEventListener("scroll", () => { stage.scrollLeft = 0; stage.scrollTop = 0; });
   addEventListener("hashchange", () => route(true));
   document.addEventListener("click", (e) => {
     if (e.target.closest("#detailClose")) return closeDetail();
@@ -354,18 +357,21 @@
 
   layout();
   route(false);
+  // once the page has come up, the staging is taken off again
+  const unboot = () => setTimeout(() => document.documentElement.classList.remove("boot"), 800);
+  if (document.documentElement.classList.contains("boot")) unboot();
 
-  /* ── intro: the logo appears, catches the light once and gives way to the overview ── */
+  /* ── intro: the logo arrives twisted and split into colours, straightens, and the page cuts in ── */
   const intro = $("#intro"), root = document.documentElement;
   if (intro && root.classList.contains("intro-on")) {
-    let over = false;
+    let over = false, raf = 0;
     const done = () => { root.classList.remove("intro-on"); intro.remove(); };
     const end = (fast) => {
       if (over) return;
-      over = true; intro.style.pointerEvents = "none";
+      over = true; root.classList.add("boot"); unboot();                // the page comes up as the intro lets go intro.style.pointerEvents = "none"; cancelAnimationFrame(raf);
       removeEventListener("keydown", onKey, true); removeEventListener("wheel", onMove); removeEventListener("touchmove", onMove); removeEventListener("scroll", onScrolled);
       if (!fast || !intro.animate) return done();
-      intro.animate([{ opacity: getComputedStyle(intro).opacity }, { opacity: 0 }], { duration: 200, fill: "forwards" }).onfinish = done;
+      intro.animate([{ opacity: getComputedStyle(intro).opacity }, { opacity: 0 }], { duration: 120, fill: "forwards" }).onfinish = done;
     };
     // any key, scroll or click ends it at once; the action itself is carried out on the overview underneath
     const onKey = (e) => {
@@ -388,7 +394,26 @@
     });
     intro.addEventListener("animationend", (e) => { if (e.target === intro) end(false); });
     // wait for nothing but the logo
-    const img = $("img", intro), go = () => intro.classList.add("go");
+    const img = $("img", intro), canvas = $("#introFx");
+    const go = () => {
+      if (over) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.AestumIntroFx) return intro.classList.add("go");   // the still version, in CSS
+      const fx = AestumIntroFx.create(canvas, img);
+      let t0 = 0, n = 0, last = 0, slow = 0;
+      const frame = (now) => {
+        if (over) return;
+        if (!t0) t0 = now;
+        // a machine that cannot keep up gets a lighter canvas; the timing stays the same
+        if (last && now - last > 40) slow++; last = now;
+        if (++n === 10 && slow >= 5) fx.resize(1);
+        const t = (now - t0) / 1000;
+        if (t >= fx.duration) return end(false);
+        intro.style.opacity = fx.render(t);
+        raf = requestAnimationFrame(frame);
+      };
+      addEventListener("resize", () => { if (!over) fx.resize(); });
+      raf = requestAnimationFrame(frame);
+    };
     if (img.complete && img.naturalWidth) go();
     else { img.addEventListener("load", go); img.addEventListener("error", () => end(false)); }
   }
