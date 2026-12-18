@@ -273,7 +273,7 @@ const SHOWS = [
   { date: "2024-11-26", venue: "Ryoji Ikeda AV live + Aestum", city: "Prague", country: "CZE", note: "Live" },
   { date: "2024-04-16", venue: "Kwia", city: "Berlin", country: "GER", note: "Live" },
   { date: "2023-08-12", venue: "Sanatorium of Sound", city: "Sokolowsko", country: "POL", note: "Live" },
-  { date: "2022-09-15", venue: "Petrohradská", city: "Prague", country: "CZE" },
+  { date: "2022-09-15", venue: "Petrohradská", city: "Prague", country: "CZE", note: "DJ" },
   { date: "2021-06-19", venue: "Broumov Monastery", city: "Broumov", country: "CZE", note: "DJ" },
 ];
 

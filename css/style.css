@@ -56,9 +56,6 @@ body::after, .intro::after { background: var(--glow); }
   font-stretch: 112.5%; font-variation-settings: "wght" 300, "wdth" 112.5;
   letter-spacing: var(--ls); text-transform: uppercase; font-variant-numeric: tabular-nums;
 }
-/* the dash between two pieces of information is a drawn line */
-.cap i, .show-list span i, .pl-from::before { content: ""; display: inline-block; width: 14px; height: 1px; background: currentColor; vertical-align: .32em; margin: 0 .8em; }
-.rel-list:not(.show-list) span i { display: inline-block; width: .62em; height: 1px; background: currentColor; vertical-align: .29em; margin: 0 .34em; }
 
 /* ───────── intro: one flash of the logo, once (drawn by js/intro-fx.js) ───────── */
 .intro { display: none; }
@@ -132,7 +129,7 @@ body::after, .intro::after { background: var(--glow); }
 /* sub-categories: Discography, Echoes, Mixes & Radio / Future, Past / About, Contact */
 .label { margin-bottom: 30px; min-height: 1.6em; }
 
-/* lists — three serif lines: title / year – type / label, and venue / date – set / place */
+/* lists: title / year · type / label, and venue. place / date · set */
 .rel-list { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 99), auto); gap: 22px 64px; justify-content: start; }
 .rel-list > li > a { display: block; position: relative; transition: transform .45s var(--ease); }
 .rel-list > li > a:hover { transform: translateX(10px); }
