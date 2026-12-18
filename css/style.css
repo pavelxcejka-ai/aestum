@@ -15,7 +15,8 @@
   --b: 10.5px; --ls: .06em;              /* style B */
 
   --pad: clamp(20px, 3.4vw, 48px);
-  --gap: clamp(72px, 8.5vw, 150px);      /* air between sections on the strip */
+  --sec-gap: clamp(72px, 8.5vw, 150px);  /* air between sections on the strip */
+  --gap: 18px;                           /* the space between two pieces of information on one line, same in both typefaces */
   --lead: clamp(20px, 6.5vh, 76px);      /* from the header down to the section labels */
   --top-h: 76px;
   --bar-h: 58px;
@@ -56,6 +57,9 @@ body::after, .intro::after { background: var(--glow); }
   font-stretch: 112.5%; font-variation-settings: "wght" 300, "wdth" 112.5;
   letter-spacing: var(--ls); text-transform: uppercase; font-variant-numeric: tabular-nums;
 }
+/* two pieces of information on one line are parted by one fixed space, no character.
+   A pair that does not fit breaks only between the two, and the second starts flush left. */
+.pair { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--gap); }
 
 /* ───────── intro: one flash of the logo, once (drawn by js/intro-fx.js) ───────── */
 .intro { display: none; }
@@ -106,7 +110,7 @@ body::after, .intro::after { background: var(--glow); }
 .player { display: flex; align-items: center; gap: 18px; flex: 1; min-width: 0; white-space: nowrap; }
 .pl-btn { width: 34px; height: 34px; flex: none; border: 1px solid var(--fg); border-radius: 50%; display: grid; place-items: center; }
 .pl-btn svg { width: 13px; height: 13px; }
-.pl-meta { display: flex; align-items: baseline; min-width: 0; }
+.pl-meta { display: flex; flex-wrap: nowrap; align-items: baseline; min-width: 0; }
 .pl-title { overflow: hidden; text-overflow: ellipsis; }
 .pl-from { flex: none; }
 .pl-line { flex: 1; max-width: 520px; height: 21px; position: relative; cursor: pointer; min-width: 40px; }
@@ -124,16 +128,16 @@ body::after, .intro::after { background: var(--glow); }
 /* ───────── the strip ───────── */
 .stage { position: fixed; inset: 0; overflow: hidden; overflow: clip; }
 .strip { position: relative; display: flex; width: max-content; height: 100%; will-change: transform; }
-.panel { flex: none; height: 100%; padding: calc(var(--top-h) + var(--lead)) var(--gap) calc(var(--bar-h) + 28px) var(--pad); transition: transform .6s var(--ease); }
+.panel { flex: none; height: 100%; padding: calc(var(--top-h) + var(--lead)) var(--sec-gap) calc(var(--bar-h) + 28px) var(--pad); transition: transform .6s var(--ease); }
 
 /* sub-categories: Discography, Echoes, Mixes & Radio / Future, Past / About, Contact */
 .label { margin-bottom: 30px; min-height: 1.6em; }
 
-/* lists: title / year · type / label, and venue. place / date · set */
+/* lists: title / year + type / label, and venue. place / date + set */
 .rel-list { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 99), auto); gap: 22px 64px; justify-content: start; }
 .rel-list > li > a { display: block; position: relative; transition: transform .45s var(--ease); }
 .rel-list > li > a:hover { transform: translateX(10px); }
-.rel-list b, .rel-list span { display: block; white-space: nowrap; }
+.rel-list b, .rel-list a > span, .rel-list li > span { display: block; white-space: nowrap; }
 /* the open release is marked with the star */
 .rel-list a svg { position: absolute; left: -19px; top: .42em; width: 10px; height: 10px; opacity: 0; transition: opacity .3s; }
 .rel-list li.on a svg { opacity: 1; }
@@ -177,17 +181,17 @@ body::after, .intro::after { background: var(--glow); }
 .echo .thumb img { height: var(--th); width: auto; max-width: none; }
 /* no picture yet: the title stands in a frame */
 .echo .thumb.none { display: grid; place-items: center; width: calc(var(--th) * 1.5); height: var(--th); padding: 12px; border: 1px solid var(--line); text-align: center; text-wrap: balance; }
-.echo .cap { display: block; position: absolute; left: 0; top: 100%; margin-top: 9px; white-space: nowrap; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.echo .cap { display: block; position: absolute; left: 0; top: 100%; width: max-content; margin-top: 9px; white-space: nowrap; opacity: 0; transition: opacity .3s; pointer-events: none; }
 .echo-row li.r .cap { left: auto; right: 0; }
 .echo:hover .cap, .echo:focus-visible .cap { opacity: 1; }
 @media (hover: none) {
   .echo-list { gap: 18px; }
   .echo-row li { width: min-content; }
-  .echo .cap { position: static; white-space: normal; opacity: 1; min-height: 4.8em; }
+  .echo .cap { position: static; width: auto; white-space: normal; opacity: 1; min-height: 4.8em; }
 }
 
 /* mixes & radio — a table */
-.mixes { width: calc(min(760px, 64vw) + var(--pad) + var(--gap)); }
+.mixes { width: calc(min(760px, 64vw) + var(--pad) + var(--sec-gap)); }
 .mixlist { border-top: 1px solid var(--line); margin-top: -8px; white-space: nowrap; }
 .mixlist li { display: grid; grid-template-columns: 40px 92px minmax(0, 1.3fr) minmax(0, 1fr) 56px 14px; align-items: center; column-gap: 18px; padding: 8px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
 .mixlist img { width: 40px; height: 40px; object-fit: cover; }
@@ -202,7 +206,7 @@ body::after, .intro::after { background: var(--glow); }
 .shows { display: flex; gap: clamp(40px, 5vw, 80px); }
 .shows-col { min-width: clamp(240px, 21vw, 320px); }
 .show-list { row-gap: 26px; }
-.show-list span { margin-top: 7px; }
+.show-list li > span { margin-top: 7px; }
 
 /* info: about + contact */
 .info { display: flex; gap: clamp(36px, 4vw, 60px); min-width: 100vw; padding-right: var(--pad); }
@@ -239,7 +243,7 @@ body::after, .intro::after { background: var(--glow); }
   .panel { height: auto; padding: calc(var(--top-h) + 22px) var(--pad) 40px; transition: none; }
   .label { margin-bottom: 24px; }
   .rel-list { grid-auto-flow: row; grid-template-rows: none; gap: 20px; }
-  .rel-list b, .rel-list span { white-space: normal; }
+  .rel-list b, .rel-list a > span, .rel-list li > span { white-space: normal; }
   .rel-list a svg { left: -15px; width: 9px; height: 9px; }
   .detail-open .disc { padding-right: var(--pad); }
   .rel-detail { width: auto; padding: calc(var(--top-h) + 16px) var(--pad) 40px; }
@@ -264,7 +268,7 @@ body::after, .intro::after { background: var(--glow); }
   .echo .thumb img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
   .echo .thumb img.whole { object-fit: contain; }
   .echo .thumb.none { width: 100%; height: auto; aspect-ratio: 3 / 2; }
-  .echo .cap { position: static; white-space: normal; opacity: 1; margin-top: 8px; min-height: 0; }
+  .echo .cap { position: static; width: auto; white-space: normal; opacity: 1; margin-top: 8px; min-height: 0; }
   .shows { display: block; }
   .shows-col + .shows-col { margin-top: 48px; }
   .info { display: block; min-width: 0; padding-bottom: calc(var(--bar-h) + 56px); }

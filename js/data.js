@@ -255,12 +255,12 @@ const RELEASES = [
 ];
 
 const MIXES = [
-  { date: "12.06.2023", title: "CRUDE Lab Vol. 11", host: "CRUDE, Berlin", d: "27:00", cover: "assets/covers/mix-crude.jpg", url: SCU + "crudeberlin/aestum-crudemix" },
+  { date: "12.06.2023", title: "CRUDE Lab Vol. 11", host: "CRUDE. Berlin", d: "27:00", cover: "assets/covers/mix-crude.jpg", url: SCU + "crudeberlin/aestum-crudemix" },
   { date: "27.04.2023", title: "Exhalation", host: "LYL Radio", d: "60:00", cover: "assets/covers/mix-lyl-2023.jpg", url: SCU + "aestum/lyl-radio-exhalation-w-aestum-27042023" },
-  { date: "12.12.2022", title: "aeon10: ondas de ectoplasma", host: "Pleroma, with e6c41", d: "60:15", cover: "assets/covers/mix-aeon.jpg", url: SCU + "pleromapleroma/aeon10" },
-  { date: "18.05.2022", title: "Resolution Radio", host: "Balamii, London", d: "120:00", cover: "assets/covers/mix-balamii.jpg", url: SCU + "balamii/resolution-radio-w-aestum-may-2022" },
+  { date: "12.12.2022", title: "aeon10: ondas de ectoplasma", host: "Pleroma. With e6c41", d: "60:15", cover: "assets/covers/mix-aeon.jpg", url: SCU + "pleromapleroma/aeon10" },
+  { date: "18.05.2022", title: "Resolution Radio", host: "Balamii. London", d: "120:00", cover: "assets/covers/mix-balamii.jpg", url: SCU + "balamii/resolution-radio-w-aestum-may-2022" },
   { date: "07.04.2022", title: "Aestum Live", host: "LYL Radio", d: "60:00", cover: "assets/covers/mix-lyl-2022.jpg", url: SCU + "aestum/lyl-radio-07-04-2022" },
-  { date: "03.11.2021", title: "United in Flames", host: "NTS, with Malibu", d: "60:19", cover: "assets/covers/mix-nts.jpg", url: SCU + "user-637448757/united-in-flames-w-aestum-malibu-031121" },
+  { date: "03.11.2021", title: "United in Flames", host: "NTS. With Malibu", d: "60:19", cover: "assets/covers/mix-nts.jpg", url: SCU + "user-637448757/united-in-flames-w-aestum-malibu-031121" },
   { date: "21.12.2020", title: "Solsistere", host: "Hibernal solstice mix", d: "23:47", cover: "assets/covers/mix-solsistere.jpg", url: SCU + "aestum/solsistere" },
 ];
 

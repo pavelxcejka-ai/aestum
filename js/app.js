@@ -20,13 +20,13 @@
     ["SoundCloud", LINKS.soundcloud], ["Spotify", LINKS.spotify], ["Tidal", LINKS.tidal]]
     .sort((a, b) => a[0].localeCompare(b[0])).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
 
-  // two pieces of information on one line are parted by an interpunct: no-break space + · + space,
-  // so the dot never starts a line
-  const SEP = "\u00A0·\u0020";
+  // two pieces of information on one line: each in its own element, parted by one fixed space
+  // that CSS draws (--gap); no character stands between them
+  const pair = (...parts) => `<span class="pair">${parts.filter(Boolean).map((x) => `<span>${x}</span>`).join("")}</span>`;
 
-  // list: title / year · format / label
+  // list: title / year + format / label
   $("#relList").innerHTML = RELEASES.map((r, i) => `
-    <li data-id="${r.id}" style="--i:${i}"><a href="#${r.id}">${icon("star")}<b>${esc(r.title)}</b><span>${r.year}${SEP}${esc(r.type)}</span><span>${esc(r.label)}</span></a></li>`).join("");
+    <li data-id="${r.id}" style="--i:${i}"><a href="#${r.id}">${icon("star")}<b>${esc(r.title)}</b><span>${pair(r.year, esc(r.type))}</span><span>${esc(r.label)}</span></a></li>`).join("");
 
   $("#mixList").innerHTML = MIXES.map((m, i) => `
     <li data-m="${i}" style="--i:${i}">
@@ -44,13 +44,13 @@
     const img = a.image || (a.yt ? `assets/echoes/${a.yt}.jpg` : "");
     const href = a.yt ? `https://www.youtube.com/watch?v=${a.yt}` : a.url || a.image || "";
     const open = a.yt ? ` data-yt="${a.yt}"` : !a.url && a.image ? ` data-img="${a.image}"` : "";
-    // caption: title · kind; a note that already names the kind stands in for it
+    // caption: title + kind; a note that already names the kind stands in for it
     const lt = a.type.toLowerCase(), ln = (a.note || "").toLowerCase();
     const kind = !a.note || ln === lt ? a.type : ln.includes(lt) ? a.note : `${a.type}, ${a.note}`;
     const [w, h] = a.size || (a.yt ? [1280, 720] : []);
     const inner = `
       <span class="thumb${img ? "" : " none"}">${img ? `<img${a.whole ? ` class="whole"` : ""} src="${img}"${w ? ` width="${w}" height="${h}"` : ""} alt="${esc(a.type)}: ${esc(a.title)}" loading="lazy">` : `<b>${esc(a.title)}</b>`}</span>
-      <span class="cap">${esc(a.title)}${SEP}${esc(kind)}</span>`;
+      <span class="cap">${pair(esc(a.title), esc(kind))}</span>`;
     return href
       ? `${li}<a class="echo" href="${esc(href)}" target="_blank" rel="noopener"${open} data-title="${esc(a.title)}">${inner}</a></li>`
       : `${li}<span class="echo" tabindex="0">${inner}</span></li>`;
@@ -61,14 +61,14 @@
   $("#echoList").innerHTML = rows.map((r, ri) => `<ol class="echo-row">${r.map((a, i) => echoHtml(a, i, r, ri * perRow + i)).join("")}</ol>`).join("");
 
   const today = new Date().toISOString().slice(0, 10);
-  // shows: venue. place in the serif / date · set in the mono; each column newest first
+  // shows: venue. place in the serif / date + set in the mono; each column newest first
   const setName = (n) => (/^dj$/i.test(n) ? "DJ set" : n);
   const showRow = (d, i) => { const [y, m, day] = d.date.split("-"); return `
-    <li style="--i:${i}"><b>${esc([d.venue.replace(/\.$/, "") + ".", [d.city, d.country].filter(Boolean).join(", ")].filter(Boolean).join(" "))}</b><span>${day}.${m}.${y}${d.note ? SEP + esc(setName(d.note)) : ""}</span></li>`; };
+    <li style="--i:${i}"><b>${esc([d.venue.replace(/\.$/, "") + ".", [d.city, d.country].filter(Boolean).join(", ")].filter(Boolean).join(" "))}</b><span>${pair(`${day}.${m}.${y}`, d.note && esc(setName(d.note)))}</span></li>`; };
   const past = SHOWS.filter((d) => d.date < today).sort((a, b) => (a.date < b.date ? 1 : -1));
   const future = SHOWS.filter((d) => d.date >= today).sort((a, b) => (a.date < b.date ? 1 : -1));
   $("#showsFuture").innerHTML = future.map(showRow).join("") ||
-    `<li><b>No dates announced</b><span>Booking${SEP}<a href="mailto:${LINKS.email}">${LINKS.email}</a></span></li>`;
+    `<li><b>No dates announced</b><span>${pair("Booking", `<a href="mailto:${LINKS.email}">${LINKS.email}</a>`)}</span></li>`;
   $("#showsPast").innerHTML = past.map(showRow).join("") || `<li><b>No past shows listed</b></li>`;
 
   const names = { soundcloud: "SoundCloud", bandcamp: "Bandcamp", spotify: "Spotify" };
@@ -82,7 +82,7 @@
         <h2>${esc(r.title)}${r.subtitle ? `<br>${esc(r.subtitle)}` : ""}</h2>
         <p class="blurb">${esc(r.blurb)}</p>
       </div>
-      <figure class="cover"><img src="${r.cover}" alt="${esc(r.title)}${SEP}cover"></figure>
+      <figure class="cover"><img src="${r.cover}" alt="${esc(r.title)} cover"></figure>
       <div class="r-info">
         <dl class="meta">
           ${row("Released", r.released)}
@@ -268,7 +268,7 @@
   /* ── player (SoundCloud widget, driven by our own controls) ── */
   const queue = [];
   RELEASES.forEach((r, ri) => r.tracks.forEach((t, ti) => t.url && queue.push({ ...t, from: r.title, key: `r${ri}-${ti}`, ri, ti })));
-  MIXES.forEach((m, i) => queue.push({ t: m.title, d: m.d, url: m.url, from: m.host.replace(/,\s*/g, ". "), key: `m${i}` }));
+  MIXES.forEach((m, i) => queue.push({ t: m.title, d: m.d, url: m.url, from: m.host, key: `m${i}` }));
 
   const ui = { title: $("#plTitle"), from: $("#plFrom"), time: $("#plTime"), fill: $("#plFill"), icon: $("#plIcon"), btn: $("#plBtn") };
   let cur = -1, playing = false, widget = null, dur = 0;
@@ -278,7 +278,7 @@
     lastPos = pos;
     const it = queue[cur < 0 ? 0 : cur];
     ui.title.textContent = it.t + (it.f ? ` (${it.f})` : "");
-    ui.from.textContent = SEP + it.from;
+    ui.from.textContent = it.from;
     ui.icon.setAttribute("href", playing ? "#pause" : "#play");
     ui.btn.setAttribute("aria-label", playing ? "Pause" : "Play");
     const p = dur ? Math.min(100, (pos / dur) * 100) : 0;
